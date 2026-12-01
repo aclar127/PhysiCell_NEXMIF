@@ -145,18 +145,6 @@ void create_cell_types( void )
 		{
 			pCD->custom_data.add_variable("postmitotic", "boolean", 0.0);
 		}
-		if (pCD->custom_data.find_variable_index("is_CP") < 0)
-		{
-			pCD->custom_data.add_variable("is_CP", "boolean", 0.0);
-		}
-		if (pCD->custom_data.find_variable_index("cp_y_min") < 0)
-		{
-			pCD->custom_data.add_variable("cp_y_min", "micron", 0.0);
-		}
-		if (pCD->custom_data.find_variable_index("cp_y_max") < 0)
-		{
-			pCD->custom_data.add_variable("cp_y_max", "micron", 0.0);
-		}
 	}
 	/*
 	   This intializes cell signal and response dictionaries 
@@ -182,6 +170,7 @@ void create_cell_types( void )
 
 	find_cell_definition("apical")->is_movable = false;
 
+	find_cell_definition("ipc")->functions.update_phenotype = phenotype_function;
 	find_cell_definition("preplate")->functions.update_phenotype = migrating_phenotype_function;
 	find_cell_definition("subplate")->functions.update_phenotype = migrating_phenotype_function;
 	find_cell_definition("layer_6")->functions.update_phenotype = migrating_phenotype_function;
@@ -219,45 +208,11 @@ void create_cell_types( void )
 
 void update_cell_tracking_data( void )
 {
-	double cp_y_min = std::numeric_limits<double>::quiet_NaN();
-	double cp_y_max = std::numeric_limits<double>::quiet_NaN();
-	bool found_cp_boundary_cells = false;
-
-	for (Cell* pCell : *all_cells)
-	{
-		if (pCell->phenotype.death.dead || pCell->is_out_of_domain
-			|| pCell->custom_data["migration_stopped"] != 1.0
-			|| pCell->custom_data["postmitotic"] != 1.0)
-		{
-			continue;
-		}
-
-		const double y = pCell->position[1];
-		if (!found_cp_boundary_cells)
-		{
-			cp_y_min = y;
-			cp_y_max = y;
-			found_cp_boundary_cells = true;
-		}
-		else
-		{
-			cp_y_min = std::min(cp_y_min, y);
-			cp_y_max = std::max(cp_y_max, y);
-		}
-	}
-
 	for (Cell* pCell : *all_cells)
 	{
 		const double birth_time = pCell->custom_data["birth_time"];
 		pCell->custom_data["E15_cohort"] =
 			(birth_time >= 6480.0 && birth_time <= 6840.0) ? 1.0 : 0.0;
-		pCell->custom_data["cp_y_min"] = cp_y_min;
-		pCell->custom_data["cp_y_max"] = cp_y_max;
-		pCell->custom_data["is_CP"] =
-			found_cp_boundary_cells
-				&& pCell->position[1] >= cp_y_min
-				&& pCell->position[1] <= cp_y_max
-				? 1.0 : 0.0;
 	}
 }
 
@@ -371,13 +326,25 @@ std::vector<std::string> my_coloring_function( Cell* pCell )
 { return paint_by_number_cell_coloring(pCell); }
 
 void phenotype_function( Cell* pCell, Phenotype& phenotype, double dt )
-{ return; }
+{
+	if( pCell->type_name == "ipc" && PhysiCell_globals.current_time >= 12960.0 )
+	{
+		for( size_t i = 0; i < phenotype.cycle.data.transition_rates.size(); i++ )
+		{
+			for( size_t j = 0; j < phenotype.cycle.data.transition_rates[i].size(); j++ )
+			{
+				phenotype.cycle.data.transition_rates[i][j] = 0.0;
+			}
+		}
+	}
+	return;
+}
 
 void migrating_phenotype_function( Cell* pCell, Phenotype& phenotype, double dt )
 {
 	static const int plasmid_index = microenvironment.find_density_index("iue_plasmid");
 
-	if( plasmid_index >= 0 && (pCell->type_name == "layer_3" || pCell->type_name == "layer_2") )
+	if( plasmid_index >= 0 )
 	{
 		double inherited_plasmid = phenotype.molecular.internalized_total_substrates[plasmid_index];
 		if( inherited_plasmid > 1.0 )

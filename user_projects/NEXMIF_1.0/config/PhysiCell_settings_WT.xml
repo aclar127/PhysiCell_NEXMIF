@@ -24,7 +24,7 @@
     </domain>
 
     <overall>
-        <max_time units="min">12960.0</max_time>
+        <max_time units="min">33120.0</max_time>
         <time_units>min</time_units>
         <space_units>micron</space_units>
         <dt_diffusion units="min">0.01</dt_diffusion>
@@ -37,14 +37,17 @@
     </parallel>
 
     <save>
-        <folder>output/zones_WT</folder>
+        <folder>/home/aclar127/PhysiCellAll/PhysiCell_NEXMIF/output/zones_wt</folder>
         <full_data>
-            <interval units="min">10</interval>
+            <interval units="min">100</interval>
             <enable>true</enable>
         </full_data>
         <SVG>
-            <interval units="min">10</interval>
+            <interval units="min">100</interval>
             <enable>true</enable>
+            <cell_colors>
+                <cell_color name="nexmif_mutant">darkviolet</cell_color>
+            </cell_colors>
             <plot_substrate enabled="false" limits="true">
                 <substrate>rgc_taxis_factor</substrate>
                 <colormap>YlOrRd</colormap>
@@ -1642,7 +1645,7 @@
                         <cell_adhesion_affinity name="dying">0.0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="G1_dead">0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="preplate">0</cell_adhesion_affinity>
-                        <cell_adhesion_affinity name="nexmif_mutant">0.0</cell_adhesion_affinity>
+                        <cell_adhesion_affinity name="nexmif_mutant">0.50</cell_adhesion_affinity>
                     </cell_adhesion_affinities>
                     <options>
                         <set_relative_equilibrium_distance enabled="false" units="dimensionless">1.8</set_relative_equilibrium_distance>
@@ -1876,7 +1879,7 @@
                         <cell_adhesion_affinity name="dying">0.0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="G1_dead">0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="preplate">0.0</cell_adhesion_affinity>
-                        <cell_adhesion_affinity name="nexmif_mutant">0.0</cell_adhesion_affinity>
+                        <cell_adhesion_affinity name="nexmif_mutant">0.50</cell_adhesion_affinity>
                     </cell_adhesion_affinities>
                     <options>
                         <set_relative_equilibrium_distance enabled="false" units="dimensionless">1.8</set_relative_equilibrium_distance>
@@ -3512,8 +3515,8 @@
                     <relative_rupture_volume units="dimensionless">2.0</relative_rupture_volume>
                 </volume>
                 <mechanics>
-                    <cell_cell_adhesion_strength units="micron/min">0</cell_cell_adhesion_strength>
-                    <cell_cell_repulsion_strength units="micron/min">10</cell_cell_repulsion_strength>
+                    <cell_cell_adhesion_strength units="micron/min">0.06</cell_cell_adhesion_strength>
+                    <cell_cell_repulsion_strength units="micron/min">10.0</cell_cell_repulsion_strength>
                     <relative_maximum_adhesion_distance units="dimensionless">1.25</relative_maximum_adhesion_distance>
                     <cell_adhesion_affinities>
                         <cell_adhesion_affinity name="apical">1.0</cell_adhesion_affinity>
@@ -3522,8 +3525,8 @@
                         <cell_adhesion_affinity name="layer_6">0.0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="layer_5">0.0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="layer_4">0.0</cell_adhesion_affinity>
-                        <cell_adhesion_affinity name="layer_3">0</cell_adhesion_affinity>
-                        <cell_adhesion_affinity name="layer_2">0.0</cell_adhesion_affinity>
+                        <cell_adhesion_affinity name="layer_3">0.50</cell_adhesion_affinity>
+                        <cell_adhesion_affinity name="layer_2">0.50</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="ipc">1.0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="subplate">0.0</cell_adhesion_affinity>
                         <cell_adhesion_affinity name="iz">0.0</cell_adhesion_affinity>
@@ -3542,9 +3545,9 @@
                     <maximum_number_of_attachments>12</maximum_number_of_attachments>
                 </mechanics>
                 <motility>
-                    <speed units="micron/min">2</speed>
+                    <speed units="micron/min">0.75</speed>
                     <persistence_time units="min">1</persistence_time>
-                    <migration_bias units="dimensionless">.5</migration_bias>
+                    <migration_bias units="dimensionless">0.48</migration_bias>
                     <options>
                         <enabled>true</enabled>
                         <use_2D>true</use_2D>
