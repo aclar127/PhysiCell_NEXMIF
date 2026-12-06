@@ -128,15 +128,6 @@ void create_cell_types( void )
 
 	for (Cell_Definition* pCD : cell_definitions_by_index)
 	{
-		if (pCD->custom_data.find_variable_index("birth_time") < 0)
-		{
-			pCD->custom_data.add_variable("birth_time", "min", 0.0);
-		}
-		if (pCD->custom_data.find_variable_index("E15_cohort") < 0)
-		{
-			pCD->custom_data.add_variable(
-				"E15_cohort", "code (0=not E15, 1=E15)", 0.0);
-		}
 		if (pCD->custom_data.find_variable_index("migration_stopped") < 0)
 		{
 			pCD->custom_data.add_variable("migration_stopped", "boolean", 0.0);
@@ -206,16 +197,6 @@ void create_cell_types( void )
 	return; 
 }
 
-void update_cell_tracking_data( void )
-{
-	for (Cell* pCell : *all_cells)
-	{
-		const double birth_time = pCell->custom_data["birth_time"];
-		pCell->custom_data["E15_cohort"] =
-			(birth_time >= 6480.0 && birth_time <= 6840.0) ? 1.0 : 0.0;
-	}
-}
-
 void setup_microenvironment( void )
 {
 	// set domain parameters 
@@ -242,7 +223,6 @@ void setup_tissue( void )
 	
 	for (Cell* pCell : *all_cells)
 	{
-		pCell->custom_data["birth_time"] = PhysiCell_globals.current_time;
 		pCell->custom_data["migration_stopped"] = 0.0;
 		pCell->custom_data["postmitotic"] =
 			(pCell->phenotype.cycle.model().code == 5) ? 1.0 : 0.0;

@@ -75,7 +75,6 @@ using namespace PhysiCell;
 
 void create_cell_types( void );
 void setup_tissue( void ); 
-void update_cell_tracking_data( void );
 
 // set up the BioFVM microenvironment 
 void setup_microenvironment( void ); 

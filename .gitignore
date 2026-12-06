@@ -15,6 +15,9 @@ studio_debug.log
 user_projects/*
 !user_projects/empty.txt
 !user_projects/SOM_proxy
+!user_projects/NEXMIF_1.0/
+user_projects/NEXMIF_1.0/*
+!user_projects/NEXMIF_1.0/count_nexmif_mutant_migration_stopped.py
 /output/
 
 project*
